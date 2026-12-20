@@ -1,0 +1,53 @@
+"""Controlled browser scenario based on the Junie Lite scoring review."""
+import os, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.environ.get('SIGNAL_SPRINT_CHROME'),args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':320,'height':760},has_touch=True)
+    page.clock.install()
+    page.goto((Path(__file__).resolve().parents[1]/'index.html').as_uri())
+    def tap(selector):
+        page.locator(selector).tap()
+    def answer(right):
+        page.clock.fast_forward(450)
+        a,b,c,d=map(int,page.locator('#sequence').inner_text().split('/')[:4])
+        next_value=d+(c-b if b-a==d-c else d-c+1)
+        values=list(map(int,page.locator('.choice span').all_text_contents()))
+        assert len(set(values))==4 and next_value in values
+        page.locator('.choice').nth(next(i for i,x in enumerate(values) if (x==next_value)==right)).tap()
+        return sorted(values).index(next_value)
+    tap('#relay')
+    for _ in range(4): answer(True)
+    expect(page.locator('#score')).to_have_text('550')
+    page.clock.fast_forward(30100)
+    expect(page.locator('#carry')).to_contain_text('200 points')
+    tap('#resume')
+    for ok in [True,True,False,True]: answer(ok)
+    page.clock.fast_forward(30100)
+    expect(page.locator('#summary')).to_have_text('1050 points · 7/8 correct')
+    expect(page.locator('#assist')).to_contain_text('Handoff assist +175')
+    expect(page.locator('#assist')).to_contain_text('325')
+    print('PASS cap and miss · P1 550, P2 500, fresh 325, assist 175 included in 1050')
+    tap('#replay')
+    page.clock.fast_forward(30100)
+    tap('#abandon')
+    tap('#keep-playing')
+    expect(page.locator('#resume')).to_be_visible()
+    tap('#abandon')
+    tap('#end-confirm')
+    tap('#desk summary')
+    with page.expect_download() as event: tap('#save')
+    counts=json.loads(event.value.path().read_text())
+    assert [counts[k] for k in ['starts','completed','resets','relayFinishes','assistedFinishes','passes','firstAnswers']]==[2,1,1,1,1,1,1]
+    print('PASS handoff cancel/reset and JSON export · two starts, one finish, one reset')
+    tap('#solo')
+    ranks=set()
+    for i in range(32): ranks.add(answer(True))
+    assert ranks==set(range(4))
+    print('PASS all four numeric ranks observed, 32/32 patterns solved from displayed steps')
+    page.clock.fast_forward(61000)
+    expect(page.locator('#assist')).to_be_hidden()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    print('PASS solo hides assist and 320px results fit available width')
+    browser.close()

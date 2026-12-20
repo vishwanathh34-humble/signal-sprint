@@ -1,0 +1,35 @@
+"""Desktop Firefox release check with controlled timers."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+with sync_playwright() as p:
+    browser=p.firefox.launch(executable_path=os.getenv('SIGNAL_SPRINT_FIREFOX'))
+    page=browser.new_page(viewport={'width':1280,'height':720})
+    page.clock.install()
+    page.goto((Path(__file__).resolve().parents[1]/'index.html').as_uri())
+    def click(name): page.locator('#'+name).click()
+    def hit():
+        a,b,c,d=map(int,page.locator('#sequence').inner_text().split('/')[:4])
+        page.locator('.choice').get_by_text(str(d+b-a), exact=True).click(timeout=2000)
+    click('relay')
+    hit()
+    page.clock.fast_forward(31000)
+    expect(page.locator('#resume')).to_be_focused()
+    click('abandon')
+    click('end-confirm')
+    expect(page.locator('#relay')).to_be_visible()
+    click('relay')
+    hit()
+    page.clock.fast_forward(31000)
+    click('resume')
+    a,b,c,d=map(int,page.locator('#sequence').inner_text().split('/')[:4])
+    page.locator('.choice').get_by_text(str(d+c-b),exact=True).click()
+    click('end-run')
+    page.clock.fast_forward(31000)
+    expect(page.locator('#replay')).to_be_focused()
+    expect(page.locator('#summary')).to_have_text('225 points · 2/2 correct')
+    expect(page.locator('#assist')).to_contain_text('+25')
+    click('replay')
+    expect(page.locator('#score')).to_have_text('0')
+    print('PASS Firefox',browser.version,'1280×720 · relay, reset, handoff, expiry with dialog, 225 total, 25 assist, replay')
+    browser.close()
