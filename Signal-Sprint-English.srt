@@ -1,0 +1,256 @@
+1
+00:00:00,180 --> 00:00:03,410
+Welcome to Signal Sprint. My name is
+Vishwanath Hiremath.
+
+2
+00:00:03,440 --> 00:00:08,250
+My entry for the Cloud9 and JetBrains
+Sky’s the Limit Hackathon.
+
+3
+00:00:08,280 --> 00:00:10,570
+Let us focus on the engineering problem.
+
+4
+00:00:10,600 --> 00:00:15,320
+At busy esports events, how can we engage
+visitors
+
+5
+00:00:15,350 --> 00:00:20,870
+and encourage teamwork using just one
+shared screen?
+
+6
+00:00:20,900 --> 00:00:22,880
+Let us focus on our solution.
+
+7
+00:00:22,910 --> 00:00:27,550
+Signal Sprint is a browser-based
+cooperative pattern recognition game.
+
+8
+00:00:27,580 --> 00:00:31,220
+Players identify numerical patterns and
+select the next correct number
+
+9
+00:00:31,250 --> 00:00:33,790
+using touch, mouse or keyboard.
+
+10
+00:00:33,820 --> 00:00:35,320
+Intelligent scoring.
+
+11
+00:00:35,350 --> 00:00:38,330
+Each correct answer earns 100 points.
+
+12
+00:00:38,360 --> 00:00:41,890
+Consecutive correct answers increase the
+reward up to 200 points.
+
+13
+00:00:41,920 --> 00:00:45,510
+A wrong answer resets the streak.
+
+14
+00:00:45,540 --> 00:00:47,190
+Next is the player handoff.
+
+15
+00:00:47,220 --> 00:00:51,320
+The clock pauses, allowing players to
+switch comfortably.
+
+16
+00:00:51,350 --> 00:00:52,710
+Team collaboration.
+
+17
+00:00:52,740 --> 00:00:55,990
+Player two inherits the team score and
+existing streak.
+
+18
+00:00:56,020 --> 00:00:59,070
+In this live gameplay demonstration, the
+first player contributed
+
+19
+00:00:59,100 --> 00:01:01,600
+400 points with no remaining streak.
+
+20
+00:01:01,630 --> 00:01:05,390
+Immediate feedback helps the players
+understand their mistakes.
+
+21
+00:01:05,420 --> 00:01:09,010
+The game continues seamlessly, encouraging
+concentration,
+
+22
+00:01:09,040 --> 00:01:12,010
+quick decision-making and repeated
+participation.
+
+23
+00:01:12,040 --> 00:01:14,000
+Let’s move on to the live results.
+
+24
+00:01:14,030 --> 00:01:17,510
+The team achieved 1,025 points.
+
+25
+00:01:17,540 --> 00:01:18,980
+Operational benefits.
+
+26
+00:01:19,010 --> 00:01:21,950
+Booth operators can monitor completion
+counts,
+
+27
+00:01:21,980 --> 00:01:24,640
+handoff times and session performance
+
+28
+00:01:24,670 --> 00:01:29,430
+with downloadable reports and no
+requirement to collect personal
+information.
+
+29
+00:01:29,460 --> 00:01:31,390
+Reliability and recovery.
+
+30
+00:01:31,420 --> 00:01:35,360
+An interrupted game can be safely reset
+for the next participants.
+
+31
+00:01:35,390 --> 00:01:38,410
+Offline functionality eliminates the
+internet dependency
+
+32
+00:01:38,440 --> 00:01:40,780
+and simplifies event deployment.
+
+33
+00:01:40,810 --> 00:01:43,990
+JetBrains Junie AI contribution.
+
+34
+00:01:44,020 --> 00:01:47,870
+Here I used JetBrains Junie to design a
+parallel scoring approach,
+
+35
+00:01:47,900 --> 00:01:50,530
+where I calculate identical answers twice,
+
+36
+00:01:50,560 --> 00:01:53,920
+once with the inherited streak and once
+without it.
+
+37
+00:01:53,950 --> 00:01:55,580
+AI-assisted quality engineering.
+
+38
+00:01:55,610 --> 00:01:59,630
+Junie also helped improve regression
+testing.
+
+39
+00:01:59,660 --> 00:02:03,000
+We deliberately swapped the players’
+scores in a test copy.
+
+40
+00:02:03,030 --> 00:02:05,100
+The original checks missed the defect,
+
+41
+00:02:05,130 --> 00:02:08,170
+while the improved test successfully
+detected it.
+
+42
+00:02:08,200 --> 00:02:11,810
+How much value did teamwork actually
+contribute?
+
+43
+00:02:11,840 --> 00:02:15,050
+In this automated verification,
+
+44
+00:02:15,080 --> 00:02:19,810
+player one completes four consecutive
+correct answers, earning 550 points.
+
+45
+00:02:19,840 --> 00:02:23,030
+Player two inherits the maximum scoring
+advantage.
+
+46
+00:02:23,060 --> 00:02:24,930
+When it comes to innovation and value
+addition,
+
+47
+00:02:24,960 --> 00:02:30,170
+two consecutive correct answers earn 400
+points instead of 225.
+
+48
+00:02:30,200 --> 00:02:32,950
+Both players contribute towards a common
+objective
+
+49
+00:02:32,980 --> 00:02:36,400
+while their individual performance remains
+visible and measurable.
+
+50
+00:02:36,430 --> 00:02:39,660
+A subsequent mistake resets both streaks,
+
+51
+00:02:39,690 --> 00:02:43,240
+allowing us to isolate the exact teamwork
+contribution.
+
+52
+00:02:43,270 --> 00:02:44,590
+Verified impact.
+
+53
+00:02:44,620 --> 00:02:47,520
+The result is 175 additional points,
+
+54
+00:02:47,550 --> 00:02:50,920
+demonstrating a measurable advantage from
+collaboration.
+
+55
+00:02:50,950 --> 00:02:53,910
+One screen. Two fans. One score.
+
+56
+00:02:53,940 --> 00:02:54,920
+Thank you.
+

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Sprint</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #eff6ff; background: #0b1225; --accent: #94eaff; --muted: #b6c5e4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: clamp(16px, 4vw, 48px); min-height: 100svh; background: radial-gradient(ellipse at 90% 0, #243c65, transparent 55%), #0b1225; }
+  main { width: min(100%, 880px); margin: auto; }
+  header { display: flex; align-items: baseline; gap: 16px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 26px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.8rem, 5vw, 3.75rem); letter-spacing: -.06em; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.75rem); letter-spacing: -.04em; }
+  p { line-height: 1.5; }
+  .stats { display: flex; gap: 22px; color: var(--muted); }
+  output { color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }
+  section, dialog { border: 1px solid #45587f; border-radius: 24px; background: #152342; padding: clamp(20px, 5vw, 48px); }
+  section > p, dialog > p { margin-top: 14px; color: var(--muted); }
+  dialog { color: inherit; max-width: min(480px, calc(100% - 32px)); }
+  dialog::backdrop { background: #080e1dcc; }
+  .game-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  button { min-height: 52px; padding: 12px 22px; border: 1px solid #667fab; border-radius: 12px; background: #20375a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover { border-color: var(--accent); background: #2f4e78; }
+  button:focus-visible { outline: 3px solid #f8d681; outline-offset: 4px; }
+  .primary { color: #061925; border-color: var(--accent); background: var(--accent); }
+  .primary:hover { background: #c6f4ff; }
+  [hidden] { display: none !important; }
+  .sequence { color: var(--accent); font-family: ui-monospace, monospace; font-size: clamp(1.5rem, 7vw, 4rem); font-weight: 800; letter-spacing: .04em; margin: 20px 0; }
+  .clock { inline-size: 100%; block-size: 10px; margin-top: 18px; accent-color: var(--accent); }
+  .turn-scores { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--muted); }
+  .turn-scores strong { display: block; color: #fff; font-size: 1.35rem; }
+  details { margin-top: 24px; color: var(--muted); }
+  details p { margin-top: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .choice { font: 800 clamp(1.5rem, 5vw, 2.75rem) ui-monospace, monospace; min-height: 76px; }
+  .choice small { display: block; font: 700 .75rem system-ui, sans-serif; color: var(--muted); }
+  .feedback { min-height: 1.5em; }
+  @media (max-width: 480px) {
+    .choices { grid-template-columns: repeat(2, 1fr); }
+    .sequence { font-size: clamp(15px, 5.2vw, 24px); letter-spacing: 0; }
+  }
+
+  :root{--accent:#7ef5d8;--muted:#c0d3ef}
+  body{background:radial-gradient(ellipse at 80% 0,#213f72,transparent 57%),#081226}
+  h1{display:flex;align-items:center;gap:.28em;font-size:clamp(28px,4vw,46px)}
+  h1 svg{width:1.1em;height:1em;color:var(--accent)}
+  section{background:linear-gradient(120deg,#152b4b,#111f3b);box-shadow:0 22px 60px #0003;padding:clamp(18px,4vw,38px)}
+  header{margin-bottom:18px}
+  .stats{font-size:18px}
+  .label{font:700 13px ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 14px}
+  .track,.turn-scores{display:flex;gap:10px;margin:20px 0 0}
+  .track>div,.turn-scores li{flex:1;background:#091934;padding:14px;border-radius:14px;border-top:3px solid var(--accent)}
+  .track>div+div,.turn-scores li+li{border-color:#b6a2ff}
+  .track b{display:block;margin-bottom:6px;color:var(--accent)}
+  .track>div+div b{color:#c0b2ff}
+  .sequence{font-size:clamp(14px,6vw,52px);letter-spacing:-.04em;word-spacing:-.16em;text-align:center}
+  .choice{background:#233e67;border-bottom:4px solid #557bb2;touch-action:manipulation}
+  .choice:active{background:#245957}
+  .feedback,#carry,#assist{color:var(--accent);font-weight:bold}
+  #assist{border-left:4px solid var(--accent);padding-left:12px}
+  summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:600px){body{padding:12px}header{gap:6px}h2{font-size:24px}.stats{font-size:16px}.track{font-size:14px}.track>div{padding:10px}.actions{margin-top:16px}.actions button{flex:1;padding:9px 10px}.choice{min-height:60px;padding:6px}.choices{grid-template-columns:repeat(2,1fr)}.sequence{margin:15px 0}.game-footer{font-size:14px;gap:4px}#end-run{padding:7px}.turn-scores li{min-width:110px;padding:8px}.turn-scores strong{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 54 44"><path fill="none" stroke="currentColor" stroke-width="6" d="M1 24H11L18 9L27 36L36 15L41 24H53"/></svg>Signal Sprint</h1>
+    <div class="stats"><span>Total time <output id="time" aria-live="off">60s</output></span><span>Score <output id="score" aria-live="off">0</output></span></div>
+  </header>
+  <section id="welcome">
+    <p class="label">Event arcade &nbsp; / &nbsp; 01</p><h2>Read the pattern. Pass the controls.</h2>
+    <p>Tap the next number. Each hit earns 100 points, plus 25 for each previous hit in a streak, up to 200 per answer. A miss breaks the streak.</p>
+    <div class="track"><div><b>01 &nbsp; Build · 30s</b>Start a streak for your teammate.</div><div><b>02 &nbsp; Carry · 30s</b>Keep it alive to earn assist points.</div></div>
+    <div class="actions">
+      <button class="primary" id="relay">Play 60-second relay</button>
+      <button id="solo">Play 60-second solo</button>
+    </div>
+    <details><summary>Try an example</summary>
+      <p>2, 4, 6, 8, … <button id="example">Reveal answer</button></p>
+      <p id="example-feedback" role="status"></p>
+    </details>
+  </section>
+  <section id="game" hidden>
+    <h2 id="turn" tabindex="-1">Complete the signal</h2>
+    <progress class="clock" id="turn-time" aria-label="Time remaining for this turn" value="60" max="60"></progress>
+    <p id="live" class="label"></p><p id="rule"></p>
+    <div id="sequence" class="sequence" aria-live="polite"></div>
+    <div id="choices" class="choices" aria-label="Answer choices"></div>
+    <p id="feedback" class="feedback" role="status"></p>
+    <div class="game-footer">
+      <p>Choose a tile or press 1–4.</p>
+      <button id="end-run">End run</button>
+    </div>
+  </section>
+  <section id="handoff" hidden>
+    <h2>Pass to player two</h2>
+    <p id="handoff-score"></p>
+    <p id="carry"></p><p>Clock paused. Switch players, then tap Start.</p>
+    <div class="actions"><button class="primary" id="resume">Start player two</button><button id="abandon">Reset booth</button></div>
+  </section>
+  <section id="results" hidden>
+    <p class="label">Final score</p><h2 id="headline">Your run is complete</h2>
+    <p id="summary"></p>
+    <ul id="breakdown" class="turn-scores" hidden></ul><p id="assist"></p><p id="goal"></p>
+    <div class="actions">
+      <button class="primary" id="replay">Play again</button>
+      <button id="back">Change mode</button>
+    </div>
+  </section>
+  <dialog id="end-dialog" aria-labelledby="end-title" aria-describedby="end-description">
+    <h2 id="end-title">End this run?</h2>
+    <p id="end-description">This clears the score and returns to the start screen. The game clock keeps running while you decide.</p>
+    <div class="actions">
+      <button id="keep-playing" class="primary" autofocus>Keep playing</button>
+      <button id="end-confirm">End and reset</button>
+    </div>
+  </dialog>
+<details id="desk"><summary>Booth report · this session</summary>
+  <p>Local counts only. Reloading clears them. No names or tracking cookies.</p>
+  <p id="report"></p><p><button id="save">Save report</button></p></details></main>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const screens = ['welcome', 'game', 'handoff', 'results'];
+  const freshPlayer = () => ({ score: 0, correct: 0, attempts: 0 });
+  const state = { mode: 'solo', phase: 'welcome' };
+  const rules = [
+    { name: 'Steady signal', hint: 'Look for a constant change.', offsets: [0, 2, 4, 6], next: 8 },
+    { name: 'Alternating signal', hint: 'Two changes repeat in order.', offsets: [0, 3, 4, 7], next: 8 },
+    { name: 'Accelerating signal', hint: 'The size of each step grows.', offsets: [0, 1, 3, 6], next: 10 }
+  ];
+  const choiceButtons = [];
+  const endDialog = byId('end-dialog');
+  const booth = {starts:0, completed:0, resets:0, relayFinishes:0, assistedFinishes:0, passes:0, passMs:0, firstAnswers:0, firstMs:0};
+  const best = {relay:0,solo:0};
+  const worth = streak => 100 + Math.min(streak * 25,100);
+  function updateReport(){
+    const mean=(ms,n)=>n ? (ms/n/1000).toFixed(1)+'s' : '—';
+    byId('report').textContent = booth.completed+' completed / '+booth.starts+' started · '+booth.resets+' reset · '+booth.assistedFinishes+' assisted finishes / '+booth.relayFinishes+' relays finished · Mean time to first answer '+mean(booth.firstMs,booth.firstAnswers)+' · Mean handoff '+mean(booth.passMs,booth.passes);
+  }
+  updateReport();
+  byId('save').onclick=()=>{
+    const a=document.createElement('a');
+    a.download='signal-sprint-session.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(booth,null,2)],{type:'application/json'}));
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  let answer;
+  let timer;
+
+  function show(screen, focus) {
+    state.phase = screen;
+    byId('desk').hidden = screen==='game' || screen==='handoff';
+    byId('desk').open=false;
+    updateReport();
+    for (const id of screens) byId(id).hidden = id !== screen;
+    byId(focus).focus();
+  }
+
+  function drawRound() {
+    const pattern = rules[state.round % rules.length];
+    const base = Math.floor(Math.random() * 20) + 1;
+    const delta = Math.floor(Math.random()*2);
+    answer = base + pattern.next + 4*delta;
+    byId('live').textContent = 'Turn '+(state.turn===1 && state.mode==='relay'?'1 / 2':state.mode==='relay'?'2 / 2':'Solo')+' · Streak '+state.streak+' · Next +'+worth(state.streak);
+    const low = answer - Math.floor(Math.random()*4);
+    const choices = [low,low+1,low+2,low+3];
+    for (let right = choices.length - 1; right > 0; right--) {
+      const left = Math.floor(Math.random() * (right + 1));
+      [choices[left], choices[right]] = [choices[right], choices[left]];
+    }
+    byId('rule').textContent = pattern.name + ' · ' + pattern.hint;
+    byId('sequence').textContent = pattern.offsets.map((offset,i) => base + offset + i*delta).join('  /  ') + '  /  ?';
+    choiceButtons.forEach((button, index) => {
+      button.querySelector('span').textContent = choices[index];
+      button.setAttribute('aria-label', 'Choice ' + (index + 1) + ', value ' + choices[index]);
+    });
+  }
+
+  function tick() {
+    const remaining = Math.max(0, Math.ceil((state.deadline - performance.now()) / 1000));
+    const nextTurnTime = state.mode === 'relay' && state.turn === 1 ? 30 : 0;
+    byId('time').textContent = (remaining + nextTurnTime) + 's';
+    byId('turn-time').value = remaining;
+    byId("turn").textContent = state.mode==="relay" ? "Player "+state.turn+" · "+remaining+"s left" : "Complete the signal";
+    if (remaining > 0) return true;
+    clearInterval(timer);
+    if (endDialog.open) endDialog.close();
+    if (nextTurnTime) {
+      byId('handoff-score').textContent = 'Player one earned ' + state.score + ' points. Current streak: ' + state.streak + '.';
+      state.passAt=performance.now();
+      byId('carry').textContent='Next hit earns '+worth(state.streak)+' points · '+(worth(state.streak)-100)+' from the handoff';
+      show('handoff', 'resume');
+    } else {
+      byId('summary').textContent = state.score + ' points · ' + state.correct + '/' + state.attempts + ' correct';
+      const breakdown = byId('breakdown');
+      breakdown.hidden = state.mode !== 'relay';
+      breakdown.replaceChildren(...state.players.map((player, index) => {
+        const row = document.createElement('li');
+        const points = document.createElement('strong');
+        points.textContent = player.score + ' points';
+        row.append('Player ' + (index + 1), points, player.correct + '/' + player.attempts + ' correct');
+        return row;
+      }));
+      booth.completed++;
+      if(state.mode==='relay'){ booth.relayFinishes++; if(state.assist)booth.assistedFinishes++; }
+      byId('assist').hidden=state.mode!=='relay';
+      byId('assist').textContent='Handoff assist +'+state.assist+' · Player two earned '+state.players[1].score+' points. With a fresh streak, the same answers would earn '+(state.players[1].score-state.assist)+'.';
+      best[state.mode]=Math.max(best[state.mode],state.score);
+      byId('headline').textContent=state.mode==='relay'?'Team result':'Solo result';
+      byId('goal').textContent='Session best · '+state.mode+' · '+best[state.mode]+' points. '+(state.assist?'Try to beat it together.':'Build a longer streak next time.');
+      show('results', 'replay');
+    }
+    return false;
+  }
+
+  function startTurn() {
+    const turnLength = state.mode === 'relay' ? 30 : 60;
+    byId('turn-time').max = turnLength;
+    state.deadline = performance.now() + turnLength * 1000;
+    byId('turn').textContent = state.mode === 'relay' ? 'Player ' + state.turn + ' · Complete the signal' : 'Complete the signal';
+    byId('feedback').textContent = '';
+    state.ready=0;
+    drawRound();
+    show('game', 'turn');
+    tick();
+    timer = setInterval(tick, 100);
+  }
+
+  function start(mode) {
+    clearInterval(timer);
+    booth.starts++;
+    Object.assign(state, { mode, started:performance.now(), localStreak:0, assist:0, ready:0, turn: 1, round: 0, score: 0, streak: 0, correct: 0, attempts: 0, players: [freshPlayer(), freshPlayer()] });
+    byId('score').textContent = '0';
+    startTurn();
+  }
+
+  function submit(index) {
+    if (state.phase !== 'game' || endDialog.open || !tick()) return;
+    if(performance.now()<state.ready)return;
+    if(!state.attempts){booth.firstAnswers++;booth.firstMs+=Math.round(performance.now()-state.started);}
+    const guess = Number(choiceButtons[index].querySelector('span').textContent);
+    const player = state.players[state.turn - 1];
+    state.attempts += 1;
+    player.attempts += 1;
+    if (guess === answer) {
+      state.correct += 1;
+      player.correct += 1;
+      const points = worth(state.streak++);
+      if(state.turn===2) state.assist+=points-worth(state.localStreak++);
+      state.score += points;
+      player.score += points;
+      byId('feedback').textContent = 'Correct. +' + points + ' points · Streak ' + state.streak;
+    } else {
+      state.streak = state.localStreak = 0;
+      byId('feedback').textContent = 'The next value was ' + answer + '. Streak reset.';
+    }
+    state.ready=performance.now()+320;
+    state.round += 1;
+    byId('score').textContent = state.score;
+    drawRound();
+  }
+
+  for (let index = 0; index < 4; index++) {
+    const button = document.createElement('button');
+    button.className = 'choice';
+    const shortcut = document.createElement('small');
+    shortcut.setAttribute('aria-hidden', 'true');
+    shortcut.textContent = index + 1;
+    button.append(shortcut, document.createElement('span'));
+    button.addEventListener('click', () => submit(index));
+    choiceButtons.push(button);
+    byId('choices').append(button);
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (/^[1-4]$/.test(event.key) && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      submit(Number(event.key) - 1);
+    }
+  });
+  byId('solo').addEventListener('click', () => start('solo'));
+  byId('relay').addEventListener('click', () => start('relay'));
+  byId('example').addEventListener('click', () => {
+    byId('example-feedback').textContent = '10. The signal increases by 2 each time.';
+  });
+  byId('resume').addEventListener('click', () => {
+    booth.passes++; booth.passMs+=Math.round(performance.now()-state.passAt);
+    state.turn = 2;
+    startTurn();
+  });
+  byId('replay').addEventListener('click', () => start(state.mode));
+  function resetToWelcome() {
+    clearInterval(timer);
+    byId('score').textContent = '0';
+    byId('time').textContent = '60s';
+    show('welcome', 'relay');
+  }
+
+  byId('abandon').onclick=()=>{byId('end-description').textContent='Clear both players’ progress and return to the start? The clock is paused.';endDialog.showModal();};
+  byId('back').addEventListener('click', resetToWelcome);
+  byId('end-run').addEventListener('click', () => {
+    if (state.phase === 'game' && tick()){byId('end-description').textContent='Clear this score and return to the start? The clock keeps running while you decide.';endDialog.showModal();}
+  });
+  byId('keep-playing').addEventListener('click', () => endDialog.close());
+  byId('end-confirm').addEventListener('click', () => {
+    endDialog.close();
+    if (state.phase === 'handoff' || (state.phase === 'game' && tick())){booth.resets++; resetToWelcome();}
+  });
+</script>
+</body>
+</html>
