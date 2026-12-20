@@ -1,0 +1,27 @@
+Read-only answer mode. No tools or edits needed. Review this Signal Sprint tick() excerpt. Player two is in relay turn 2 with the end dialog open, player one scored 200, player two 125. At expiry which screen and focus should result? Give a specific Playwright assertion to catch a swap of the player scores that the 325 total would miss. Under 110 words.
+  function tick() {
+    const remaining = Math.max(0, Math.ceil((state.deadline - performance.now()) / 1000));
+    const nextTurnTime = state.mode === 'relay' && state.turn === 1 ? 30 : 0;
+    byId('time').textContent = (remaining + nextTurnTime) + 's';
+    byId('turn-time').value = remaining;
+    if (remaining > 0) return true;
+    clearInterval(timer);
+    if (endDialog.open) endDialog.close();
+    if (nextTurnTime) {
+      byId('handoff-score').textContent = 'Player one earned ' + state.score + ' points. Current streak: ' + state.streak + '.';
+      show('handoff', 'resume');
+    } else {
+      byId('summary').textContent = state.score + ' points · ' + state.correct + '/' + state.attempts + ' correct';
+      const breakdown = byId('breakdown');
+      breakdown.hidden = state.mode !== 'relay';
+      breakdown.replaceChildren(...state.players.map((player, index) => {
+        const row = document.createElement('li');
+        const points = document.createElement('strong');
+        points.textContent = player.score + ' points';
+        row.append('Player ' + (index + 1), points, player.correct + '/' + player.attempts + ' correct');
+        return row;
+      }));
+      show('results', 'replay');
+    }
+    return false;
+  }

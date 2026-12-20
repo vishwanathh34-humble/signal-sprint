@@ -1,0 +1,16 @@
+{
+  "taskName": "Verify Relay Expiry Results, Scores, and Focus",
+  "result": "At expiry, turn 2 makes `nextTurnTime` zero, so the end dialog closes and `results` is shown with focus on `replay`. The summary uses the current player’s `state.score` (125), and the breakdown should list player one at 200, then player two at 125.\n\n```js\nawait expect(page.locator('#breakdown li strong')).toHaveText(['200 points', '125 points']);\n```\n\nThis checks each player’s score separately, unlike a combined total of 325.",
+  "changes": [],
+  "llmUsage": [
+    {
+      "model": "junie-lite/gpt-6-luna",
+      "calls": 4,
+      "cost": 0.0,
+      "inputTokens": 1834,
+      "cacheInputTokens": 0,
+      "cacheCreateTokens": 11891,
+      "outputTokens": 843
+    }
+  ]
+}

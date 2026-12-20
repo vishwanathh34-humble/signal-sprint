@@ -1,0 +1,17 @@
+{
+  "taskName": "Measure Inherited Streak Bonus in Signal Sprint",
+  "result": "Run the same answer sequence twice: once with player two’s inherited streak and once with streak `0`. For each correct answer, add `100 + min(25 × streak, 100)` and increment the streak; on a miss, reset it to `0`. Report inherited-run total minus baseline total.\n\nTest: inherited streak `4`, answers `correct, correct, miss, correct`. Inherited total: `200 + 200 + 0 + 100 = 500`. Zero-streak total: `100 + 125 + 0 + 100 = 325`. The inherited streak contributed `175` points; the first hit reaches the `100`-point bonus cap.",
+  "changes": [],
+  "llmUsage": [
+    {
+      "model": "junie-lite/gpt-6-luna",
+      "calls": 4,
+      "cost": 0.0,
+      "inputTokens": 880,
+      "cacheInputTokens": 0,
+      "cacheCreateTokens": 11580,
+      "outputTokens": 664
+    }
+  ],
+  "prompt": "Answer only, no file edits or external tools. Signal Sprint passes a streak to player two. Each correct answer earns 100 plus 25 per previous consecutive hit capped at 100 extra. A miss resets the streak. We want results to show how many points the inherited streak actually contributed versus starting player two at streak zero with identical inputs. Give an algorithm and a test case where the cap matters. Under 120 words."
+}

@@ -1,0 +1,12 @@
+Original test missed swapped points on all three layouts.
+Revised test detected the swap on the first layout (1440 x 900).
+Locator expected to have text '200 points'
+Actual value: 125 points 
+Call log:
+  - Expect "to_have_text" with timeout 5000ms
+  - waiting for locator("#breakdown li").first.locator("strong")
+    14 × locator resolved to <strong>125 points</strong>
+       - unexpected value "125 points"
+
+Aria snapshot:
+- strong: 125 points

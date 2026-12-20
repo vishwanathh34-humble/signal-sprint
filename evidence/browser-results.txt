@@ -1,0 +1,8 @@
+PASS 1440×900: onboarding, scoring, timeout, handoff, streak carryover, per-player score, replay, solo, keyboard focus, responsive width, no JS errors
+PASS 390×844: onboarding, scoring, timeout, handoff, streak carryover, per-player score, replay, solo, keyboard focus, responsive width, no JS errors
+PASS 320×760: onboarding, scoring, timeout, handoff, streak carryover, per-player score, replay, solo, keyboard focus, responsive width, no JS errors
+PASS: End run dialog, blocked key input, confirm/reset, Escape/focus, both relay deadlines, stable final score, 320px touch recovery
+PASS cap and miss · P1 550, P2 500, fresh 325, assist 175 included in 1050
+PASS handoff cancel/reset and JSON export · two starts, one finish, one reset
+PASS all four numeric ranks observed, 32/32 patterns solved from displayed steps
+PASS solo hides assist and 320px results fit available width
